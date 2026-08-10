@@ -9,18 +9,39 @@
 </head>
 
 <body>
-    <section class="slider">
-        <section class="slider__container">
-            <img src="https://placehold.co/400" alt="1" class="slide">
-            <img src="https://placehold.co/300" alt="2" class="slide">
-            <img src="https://placehold.co/200" alt="3" class="slide">
+    <main>
+        <h1>Task List</h1>
+        <section class="task-list">
+            <h2 class="task-list__title">To Do</h2>
+            <div class="container">
+                <article class="task" draggable="true">
+                    <h3 class="task__title">Task #1</h3>
+                    <p class="task__description">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Corporis,
+                        excepturi?</p>
+                </article>
+                <article class="task" draggable="true">
+                    <h3 class="task__title">Task #2</h3>
+                    <p class="task__description">Lorem ipsum dolor sit amet consectetur adipisicing elit. Quod, ab!</p>
+                </article>
+            </div>
         </section>
-        <aside class="slider__control">
-            <button class="slider__indicator" data-slide="1"></button>
-            <button class="slider__indicator" data-slide="2"></button>
-            <button class="slider__indicator" data-slide="3"></button>
-        </aside>
-    </section>
+        <section class="task-list">
+            <h2 class="task-list__title">Completed</h2>
+            <div class="container">
+                <article class="task" draggable="true">
+                    <h3 class="task__title">Task #3</h3>
+                    <p class="task__description">Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptatum,
+                        ipsam?</p>
+                </article>
+                <article class="task" draggable="true">
+                    <h3 class="task__title">Task #4</h3>
+                    <p class="task__description">Lorem ipsum dolor, sit amet consectetur adipisicing elit. Architecto,
+                        harum.</p>
+                </article>
+            </div>
+        </section>
+    </main>
+
     <script src="index.js"></script>
 </body>
 

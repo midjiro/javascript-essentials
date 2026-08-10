@@ -10,7 +10,7 @@
 
 ## Description
 
-Slider with autoplay written in bare HTML, CSS and JS.
+Implementation of drag and drop functionality with bare js.
 
 ## Installation
 
@@ -22,7 +22,7 @@ Slider with autoplay written in bare HTML, CSS and JS.
 
   `gir fetch origin`
 
-  `git switch origin/slider`
+  `git switch origin/drag-and-drop`
 
 - Install deps both
 
