@@ -1,4 +1,4 @@
-# Local Newsletter
+# Javascript Essentials
 
 ![](./screenshots/desktop.png)
 
@@ -10,7 +10,7 @@
 
 ## Description
 
-Bare HTML, CSS and JS implementation to showcase how form validation can be handled without such instruments as React Hook Forms.
+Scroll reveal animation build with IntersectionObserver.
 
 ## Installation
 
@@ -19,7 +19,10 @@ Bare HTML, CSS and JS implementation to showcase how form validation can be hand
   `git clone https://github.com/midjiro/javascript-essentials.git`
 
 - Select branch
-  `git checkout ...`
+
+  `gir fetch origin`
+
+  `git switch origin/intersection-observer`
 
 - Install deps both
 

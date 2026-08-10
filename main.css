@@ -1,102 +1,29 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap");
-
-:root {
-  /* COLORS */
-  --white: #ffffff;
-  --gray: #443737;
-  --black: #272121;
-  --red: #ff0000;
-  /* FONT SIZES */
-  --sm: clamp(0.88rem, calc(0.83rem + 0.19vw), 1rem);
-  --md: clamp(1.13rem, calc(0.99rem + 0.56vw), 1.5rem);
-}
-
 * {
   box-sizing: border-box;
   padding: 0;
-  margin: 0;
 }
 
 body {
-  font-family: "Inter", "Arial", sans-serif;
+  margin: 0;
 }
 
-input {
-  display: block;
-  font-size: inherit;
+.card-container {
+  inline-size: max-content;
+  block-size: 300px;
+  margin: 0 auto;
+  overflow-x: hidden;
+  overflow-y: scroll;
 }
 
-h1 {
-  font-size: var(--md);
-  font-weight: 500;
-  color: var(--black);
-}
-
-main {
-  block-size: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 1rem;
-}
-
-p,
-label,
-input {
-  font-size: var(--sm);
-}
-
-.form {
-  max-inline-size: 250px;
-}
-
-.form__field {
-  margin: 0.5rem auto;
-}
-
-.form__label {
-  color: var(--black);
-}
-
-.form__control,
-.form__btn {
-  padding: 0.5rem 1rem;
-  transition: all 0.2s ease-out;
-}
-
-.form__control {
-  max-inline-size: 100%;
-  margin-block: 0.25rem 0.5rem;
-  border: 1px solid var(--gray);
+.card {
+  padding-inline: 1rem;
+  border: 1px solid black;
   border-radius: 5px;
-  color: var(--gray);
-}
-
-.form__control--invalid,
-.form__error {
-  color: var(--red);
-}
-
-.form__control--invalid {
-  border-color: var(--red);
-}
-
-.form__control:focus {
-  border-color: var(--black);
-  color: var(--black);
-}
-
-.form__btn {
   margin: 1rem auto;
-  font-weight: 500;
-  border: 1px solid var(--black);
-  border-radius: 5px;
-  background-color: var(--black);
-  color: var(--white);
+  transition: opacity 250ms;
+  opacity: 0;
 }
 
-.form__btn:hover {
-  background-color: transparent;
-  color: var(--black);
+.visible {
+  opacity: 1;
 }
