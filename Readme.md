@@ -21,7 +21,7 @@ Scroll-based animations build with pure html & css.
 
     `gir fetch origin`
 
-    `git switch origin/...`
+    `git switch origin/animation-timeline`
 
 - Install deps both
 
