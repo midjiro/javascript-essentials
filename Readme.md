@@ -10,7 +10,7 @@
 
 ## Description
 
-Scroll reveal animation build with IntersectionObserver.
+Slider with autoplay written in bare HTML, CSS and JS.
 
 ## Installation
 
@@ -22,7 +22,7 @@ Scroll reveal animation build with IntersectionObserver.
 
   `gir fetch origin`
 
-  `git switch origin/intersection-observer`
+  `git switch origin/slider`
 
 - Install deps both
 

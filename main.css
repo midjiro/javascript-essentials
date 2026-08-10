@@ -4,26 +4,74 @@
 }
 
 body {
+  min-block-size: 100vh;
   margin: 0;
 }
 
-.card-container {
-  inline-size: max-content;
-  block-size: 300px;
-  margin: 0 auto;
-  overflow-x: hidden;
-  overflow-y: scroll;
+img {
+  object-fit: cover;
 }
 
-.card {
-  padding-inline: 1rem;
-  border: 1px solid black;
-  border-radius: 5px;
+button {
+  inline-size: 18px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid blue;
+  background: transparent;
+  transition: background 250ms;
+}
+
+button:hover,
+.slider__indicator--active {
+  background: blue;
+}
+
+.slider {
+  inline-size: max-content;
+  margin: 0 auto;
+}
+
+.slider__control {
+  inline-size: max-content;
   margin: 1rem auto;
-  transition: opacity 250ms;
+}
+
+.slider__indicator {
+  margin-inline: 0.15rem;
+}
+
+.slider__container {
+  inline-size: 400px;
+  aspect-ratio: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+.slide {
+  inline-size: 100%;
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 0;
   opacity: 0;
 }
 
-.visible {
-  opacity: 1;
+@keyframes showUp {
+  0% {
+    z-index: 0;
+    opacity: 0;
+  }
+  25% {
+    z-index: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.slide--active {
+  animation-name: showUp;
+  animation-duration: 250ms;
+  animation-timing-function: ease-in-out;
+  animation-fill-mode: forwards;
 }

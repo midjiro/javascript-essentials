@@ -4,31 +4,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Intersection Observer</title>
+    <title>Slider</title>
     <link rel="stylesheet" href="main.css">
 </head>
 
 <body>
-    <main class="card-container">
-        <article class="card">
-            <p>Lorem ipsum dolor.</p>
-        </article>
-        <article class="card">
-            <p>Sit amet consecture.</p>
-        </article>
-        <article class="card">
-            <p>Adipiscing elit.</p>
-        </article>
-        <article class="card">
-            <p>Lorem ipsum dolor.</p>
-        </article>
-        <article class="card">
-            <p>Sit amet consecture.</p>
-        </article>
-        <article class="card">
-            <p>Adipiscing elit.</p>
-        </article>
-    </main>
+    <section class="slider">
+        <section class="slider__container">
+            <img src="https://placehold.co/400" alt="1" class="slide">
+            <img src="https://placehold.co/300" alt="2" class="slide">
+            <img src="https://placehold.co/200" alt="3" class="slide">
+        </section>
+        <aside class="slider__control">
+            <button class="slider__indicator" data-slide="1"></button>
+            <button class="slider__indicator" data-slide="2"></button>
+            <button class="slider__indicator" data-slide="3"></button>
+        </aside>
+    </section>
     <script src="index.js"></script>
 </body>
 
