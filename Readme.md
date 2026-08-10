@@ -10,27 +10,27 @@
 
 ## Description
 
-Implementation of drag and drop functionality with bare js.
+Scroll-based animations build with pure html & css.
 
 ## Installation
 
 - Clone Repository
 
-  `git clone https://github.com/midjiro/javascript-essentials.git`
+    `git clone https://github.com/midjiro/design-features.git`
 
 - Select branch
 
-  `gir fetch origin`
+    `gir fetch origin`
 
-  `git switch origin/drag-and-drop`
+    `git switch origin/...`
 
 - Install deps both
 
-  `npm ci`
+    `npm ci`
 
 - Start dev server
 
-  `npm run start`
+    `npm run start`
 
 ## Contact
 
