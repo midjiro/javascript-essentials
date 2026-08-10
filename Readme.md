@@ -4,7 +4,6 @@
 
 ## Technologies
 
-![](https://img.shields.io/badge/javascript-20232A?style=for-the-badge&logo=javascript&logoColor=F7DF1E)
 ![](https://img.shields.io/badge/html5-20232A?style=for-the-badge&logo=html5&logoColor=E34F26)
 ![](https://img.shields.io/badge/css-20232A?style=for-the-badge&logo=css&logoColor=663399)
 
