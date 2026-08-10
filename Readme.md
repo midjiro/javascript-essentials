@@ -16,7 +16,10 @@ Bare HTML, CSS and JS implementation to showcase how form validation can be hand
 
 - Clone Repository
 
-  `git clone https://github.com/midjiro/task-list.git`
+  `git clone https://github.com/midjiro/javascript-essentials.git`
+
+- Select branch
+  `git checkout ...`
 
 - Install deps both
 
