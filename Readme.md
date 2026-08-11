@@ -14,13 +14,13 @@ Custom event bus pattern implementation
 
 - Clone Repository
 
-    `git clone https://github.com/midjiro/design-features.git`
+    `git clone https://github.com/midjiro/javascript-essentials.git`
 
 - Select branch
 
     `gir fetch origin`
 
-    `git switch origin/animation-timeline`
+    `git switch origin/event-bus`
 
 - Install deps both
 
