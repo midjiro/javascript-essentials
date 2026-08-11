@@ -37,7 +37,3 @@ Hulak Mykhailo
 [Send me an email](miha.gulak@gmail.com)
 
 [Find me on telegram](https://t.me/@midjiro)
-
-## Feature Development & Support
-
-No updates planned.
