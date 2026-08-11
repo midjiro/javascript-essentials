@@ -5,15 +5,17 @@
 }
 
 :root {
-    --white-100: #f6f6f6;
-    --black-100: #000814;
+    --background: #fff;
+    --primary: #161616;
+    --secondary: #f6f6f6;
+    --foreground: #161616;
+    --primary-foreground: #fff;
 }
 
 body {
     margin: 0;
     font-family: system-ui, sans-serif;
-    background-color: var(--black-100);
-    color: var(--white-100);
+    color: var(--foreground);
     overflow-x: hidden;
 }
 
@@ -49,86 +51,42 @@ button {
     text-transform: uppercase;
     font-weight: 500;
     padding: 0.5rem 1rem;
-    border: 1px solid var(--white-100);
-    border-radius: none;
-    background-color: var(--white-100);
-    color: var(--black-100);
+    border: 1px solid var(--primary);
+    border-radius: 0.25rem;
+    background-color: transparent;
+    color: var(--foreground);
     transition: all 250ms;
 
     &:hover {
-        background: var(--black-100);
-        color: var(--white-100);
-    }
-}
-
-@keyframes fade-in {
-    to {
-        scale: 1;
-        opacity: 1;
-    }
-}
-
-@keyframes fade-out {
-    to {
-        opacity: 0;
-    }
-}
-
-@keyframes zoom-in {
-    25% {
-        filter: brightness(0.8);
-    }
-    85%,
-    100% {
-        scale: 3;
-        opacity: 0;
-        filter: brightness(0.55);
+        background: var(--primary);
+        color: var(--primary-foreground);
     }
 }
 
 .container {
-    padding-inline: 15%;
+    padding-inline: 5%;
+    padding-block: 2.5%;
 }
 
-.header {
-    position: relative;
-    block-size: 100dvh;
+.tabs {
     display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
+    gap: 1rem;
+
+    & > * {
+        flex: 1 1 288px;
+    }
+    margin-block-end: 2rem;
 }
 
-.header__background {
-    position: absolute;
-    z-index: -1;
-    inline-size: 100%;
-    max-block-size: 100%;
-    filter: brightness(0.55);
+.tabs__trigger--active {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
 }
 
-section > img {
-    scale: 0.8;
-    opacity: 0;
-}
+.tabs__content {
+    padding: 1rem;
+    border-radius: 0.5rem;
+    background-color: var(--secondary);
 
-@supports (animation-timeline: view(y)) {
-    .header__background {
-        animation: zoom-in linear forwards;
-        animation-timeline: view(y);
-        animation-range: exit;
-    }
-
-    .header__content {
-        animation: fade-out linear forwards;
-        animation-timeline: view(y);
-        animation-range: exit -300px;
-    }
-
-    section > img {
-        animation: fade-in linear forwards;
-        animation-timeline: view(y);
-        animation-range: entry;
-    }
+    margin-block-end: 2rem;
 }
