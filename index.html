@@ -1,36 +1,51 @@
 <!doctype html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Template & slots API</title>
-        <link rel="stylesheet" href="styles/main.css" />
-    </head>
 
-    <body>
-        <main>
-            <template id="card">
-                <article class="card">
-                    <p class="card__title">
-                        <slot name="card-title">Untitled </slot>
-                    </p>
-                    <p class="card__content">
-                        <slot name="card-content">No content</slot>
-                    </p>
-                </article>
-            </template>
-            <template id="blog-list">
-                <section class="blog">
-                    <h1 class="blog__title">Blog List</h1>
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Template & slots API</title>
+    <link rel="stylesheet" href="styles/main.css" />
+</head>
 
-                    <div class="blog__list">
-                        <slot name="blog-card">
-                            <p>No blog items found</p>
-                        </slot>
-                    </div>
-                </section>
-            </template>
-        </main>
-        <script src="index.js" type="module"></script>
-    </body>
+<body>
+    <main>
+        <template id="card">
+            <article class="card">
+                <p class="card__title">
+                    <slot name="card-title">Untitled </slot>
+                </p>
+                <p class="card__content">
+                    <slot name="card-content">No content</slot>
+                </p>
+            </article>
+        </template>
+        <template id="blog-list">
+            <section class="blog">
+                <h1 class="blog__title">Blog List</h1>
+
+                <div class="blog__list">
+                    <slot name="blog-card">
+                        <p>No blog items found</p>
+                    </slot>
+                </div>
+            </section>
+        </template>
+        <template id="pagination">
+            <nav class="pagination">
+                <p class="pagination__meta">
+                    <slot name="pagination-displayed">0</slot>
+                    /
+                    <slot name="pagination-total">0</slot>
+                </p>
+                <div class="pagination__actions">
+                    <slot name="pagination-next"></slot>
+                    <slot name="pagination-prev"></slot>
+                </div>
+            </nav>
+        </template>
+    </main>
+    <script src="index.js" type="module"></script>
+</body>
+
 </html>

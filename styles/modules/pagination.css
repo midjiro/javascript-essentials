@@ -1,0 +1,18 @@
+@import url('../vars.css');
+@import url('../base.css');
+
+.pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.pagination__meta {
+    font-size: var(--sm);
+    color: var(--secondary-foreground);
+}
+
+.pagination__actions {
+    display: flex;
+    gap: 0.5rem;
+}

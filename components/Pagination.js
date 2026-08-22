@@ -1,0 +1,66 @@
+import { attachStyles } from '../utils/styles.js';
+
+export class Pagination extends HTMLElement {
+    constructor() {
+        super();
+
+        const template = document.querySelector('#pagination');
+        const content = template.content.cloneNode(true);
+
+        const shadow = this.attachShadow({
+            mode: 'open',
+            slotAssignment: 'manual',
+        });
+
+        attachStyles(shadow, './styles/modules/pagination.css', content);
+    }
+
+    #fillSlot(slotName, content) {
+        const node = document.createTextNode(content);
+        const slot = this.shadowRoot.querySelector(`slot[name="${slotName}"]`);
+
+        this.appendChild(node);
+
+        slot.assign(node);
+    }
+
+    #createButton(label, disabled, onClick) {
+        const button = document.createElement('button');
+        button.textContent = label;
+        button.disabled = disabled;
+
+        button.addEventListener('click', () => {
+            if (button.disabled) {
+                return;
+            }
+
+            onClick();
+        });
+
+        return button;
+    }
+
+    #assignButton(slotName, label, disabled, onClick) {
+        const button = this.#createButton(label, disabled, onClick);
+
+        this.appendChild(button);
+        this.shadowRoot
+            .querySelector(`slot[name="${slotName}"]`)
+            .assign(button);
+    }
+
+    create({ displayed, total, page, perPage, onPageChange }) {
+        this.replaceChildren();
+
+        this.#fillSlot('pagination-displayed', String(displayed));
+        this.#fillSlot('pagination-total', String(total));
+
+        const handleNext = () => onPageChange(page + 1);
+        const handlePrev = () => onPageChange(page - 1);
+        const disablePrev = page === 1;
+        const disableNext = page * perPage >= total;
+
+        this.#assignButton('pagination-next', 'Next', disableNext, handleNext);
+        this.#assignButton('pagination-prev', 'Prev', disablePrev, handlePrev);
+    }
+}

@@ -31,3 +31,26 @@ label,
 input {
     font-size: var(--sm);
 }
+
+button {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 0.25rem;
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+button:hover:not(:disabled),
+button:focus:not(:disabled) {
+    background-color: var(--primary);
+}
+
+button:focus:not(:disabled) {
+    outline: 2px solid var(--primary);
+}
