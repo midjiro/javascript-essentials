@@ -1,4 +1,5 @@
-import { attachStyles } from '../utils/styles.js';
+import { attachStyles } from '../../../utils/styles.js';
+import { PER_PAGE } from '../constants/limit.js';
 
 export class Pagination extends HTMLElement {
     constructor() {

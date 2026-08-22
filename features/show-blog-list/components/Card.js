@@ -1,6 +1,6 @@
-import { attachStyles } from '../utils/styles.js';
+import { attachStyles } from '../../../utils/styles.js';
 
-export class BlogCard extends HTMLElement {
+export class Card extends HTMLElement {
     constructor() {
         super();
 
@@ -35,7 +35,6 @@ export class BlogCard extends HTMLElement {
             truncatedBody += '...';
         }
 
-        //  Think of it as passing props to the component
         this.#fillSlot('card-title', title);
         this.#fillSlot('card-content', truncatedBody);
     }

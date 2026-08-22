@@ -1,6 +1,6 @@
-import { attachStyles } from '../utils/styles.js';
+import { attachStyles } from '../../../utils/styles.js';
 
-export class BlogList extends HTMLElement {
+export class List extends HTMLElement {
     render() {
         const template = document.querySelector('#blog-list');
         const shadow = this.attachShadow({ mode: 'open' });
