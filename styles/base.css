@@ -1,0 +1,33 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap');
+
+* {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+}
+
+body {
+    font-family: 'Inter', 'Arial', sans-serif;
+}
+
+input {
+    display: block;
+    font-size: inherit;
+}
+
+h1 {
+    font-size: var(--md);
+    font-weight: 500;
+    color: var(--foreground);
+}
+
+main {
+    min-block-size: 100vh;
+    padding: 2.5% 5%;
+}
+
+p,
+label,
+input {
+    font-size: var(--sm);
+}

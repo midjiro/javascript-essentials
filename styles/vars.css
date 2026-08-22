@@ -1,0 +1,10 @@
+:root {
+    /* COLORS */
+    --background: #ffffff;
+    --secondary-foreground: #888;
+    --foreground: #272121;
+    /* FONT SIZES */
+    --sm: clamp(0.88rem, calc(0.83rem + 0.19vw), 1rem);
+    --md: clamp(1.13rem, calc(0.99rem + 0.56vw), 1.5rem);
+    --lg: clamp(1.5rem, calc(1.31rem + 0.74vw), 2rem);
+}

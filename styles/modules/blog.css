@@ -1,0 +1,20 @@
+@import url('../base.css');
+
+.blog {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.blog__title {
+    font-size: var(--lg);
+    font-weight: 600;
+    text-transform: capitalize;
+    color: var(--foreground);
+}
+
+.blog__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(288px, 1fr));
+    gap: 2rem;
+}
