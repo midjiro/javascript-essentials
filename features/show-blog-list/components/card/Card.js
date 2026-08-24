@@ -1,18 +1,30 @@
-import { attachStyles } from '../../../utils/styles.js';
+import { attachStyles } from '../../../../utils/styles.js';
+import { loadTemplate } from '../../../../utils/load.js';
 
 export class Card extends HTMLElement {
+    #ready;
+
     constructor() {
         super();
 
-        const template = document.querySelector('#card');
-        const card = template.content.cloneNode(true);
-
-        const shadow = this.attachShadow({
+        this.attachShadow({
             mode: 'open',
             slotAssignment: 'manual',
         });
+    }
 
-        attachStyles(shadow, './styles/modules/card.css', card);
+    async connectedCallback() {
+        this.#ready = this.#init();
+        await this.#ready;
+    }
+
+    async #init() {
+        const template = await loadTemplate(
+            './features/show-blog-list/components/card/card.html',
+        );
+        const content = template.content.cloneNode(true);
+
+        attachStyles(this.shadowRoot, './styles/modules/card.css', content);
     }
 
     #fillSlot(slotName, content) {
@@ -20,15 +32,12 @@ export class Card extends HTMLElement {
         const slot = this.shadowRoot.querySelector(`slot[name="${slotName}"]`);
 
         this.appendChild(node);
-
         slot.assign(node);
     }
 
-    get body() {
-        return this.getAttribute('body');
-    }
+    async render(title, body) {
+        await this.#ready;
 
-    create(title, body) {
         let truncatedBody = body.slice(0, 75);
 
         if (body.length > 75) {

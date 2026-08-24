@@ -18,7 +18,6 @@ class BlogList {
         this.#list = document.createElement('blog-list');
         this.#pagination = document.createElement('pagination-nav');
 
-        this.#list.render();
         container.append(this.#list, this.#pagination);
     }
 
@@ -31,14 +30,16 @@ class BlogList {
         });
         this.#list.replaceChildren();
 
-        res.posts.forEach((post) => {
+        const cardPromises = res.posts.map(async (post) => {
             const card = document.createElement('blog-card');
-            card.create(post.title, post.body);
             card.setAttribute('slot', 'blog-card');
             this.#list.appendChild(card);
+            await card.render(post.title, post.body);
         });
 
-        this.#pagination.create({
+        await Promise.all(cardPromises);
+
+        await this.#pagination.render({
             displayed: this.#page * this.#perPage,
             total: res.total,
             page: res.page,

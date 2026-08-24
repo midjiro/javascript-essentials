@@ -1,0 +1,13 @@
+<template id="pagination">
+    <nav class="pagination">
+        <p class="pagination__meta">
+            <slot name="pagination-displayed">0</slot>
+            /
+            <slot name="pagination-total">0</slot>
+        </p>
+        <div class="pagination__actions">
+            <slot name="pagination-next"></slot>
+            <slot name="pagination-prev"></slot>
+        </div>
+    </nav>
+</template>

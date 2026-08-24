@@ -1,19 +1,27 @@
-import { attachStyles } from '../../../utils/styles.js';
-import { PER_PAGE } from '../constants/limit.js';
+import { attachStyles } from '../../../../utils/styles.js';
+import { loadTemplate } from '../../../../utils/load.js';
 
 export class Pagination extends HTMLElement {
     constructor() {
         super();
 
-        const template = document.querySelector('#pagination');
-        const content = template.content.cloneNode(true);
-
-        const shadow = this.attachShadow({
+        this.attachShadow({
             mode: 'open',
             slotAssignment: 'manual',
         });
+    }
 
-        attachStyles(shadow, './styles/modules/pagination.css', content);
+    async connectedCallback() {
+        const template = await loadTemplate(
+            './features/show-blog-list/components/pagination/pagination.html',
+        );
+        const content = template.content.cloneNode(true);
+
+        attachStyles(
+            this.shadowRoot,
+            './styles/modules/pagination.css',
+            content,
+        );
     }
 
     #fillSlot(slotName, content) {
@@ -21,7 +29,6 @@ export class Pagination extends HTMLElement {
         const slot = this.shadowRoot.querySelector(`slot[name="${slotName}"]`);
 
         this.appendChild(node);
-
         slot.assign(node);
     }
 
@@ -50,7 +57,7 @@ export class Pagination extends HTMLElement {
             .assign(button);
     }
 
-    create({ displayed, total, page, perPage, onPageChange }) {
+    async render({ displayed, total, page, perPage, onPageChange }) {
         this.replaceChildren();
 
         this.#fillSlot('pagination-displayed', String(displayed));
