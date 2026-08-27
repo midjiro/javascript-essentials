@@ -1,10 +1,12 @@
 <template id="card">
-    <article class="card">
-        <p class="card__title">
-            <slot name="card-title">Untitled </slot>
-        </p>
-        <p class="card__content">
-            <slot name="card-content">No content</slot>
-        </p>
-    </article>
+    <a class="card__link">
+        <article class="card">
+            <p class="card__title">
+                <slot name="card-title">Untitled </slot>
+            </p>
+            <p class="card__content">
+                <slot name="card-content">No content</slot>
+            </p>
+        </article>
+    </a>
 </template>

@@ -9,6 +9,13 @@ article {
     padding: 1rem;
 }
 
+.card__link {
+    display: block;
+    block-size: 100%;
+    text-decoration: none;
+    color: inherit;
+}
+
 .card {
     block-size: 100%;
     border: 1px solid #f6f6f6;

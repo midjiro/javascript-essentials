@@ -49,7 +49,7 @@ const buildStylesObject = async (path) => {
 const loadSheet = (href) => {
     if (STYLES.has(href)) return STYLES.get(href);
 
-    const path = new URL(href, window.location.href).href;
+    const path = new URL(href, import.meta.url).href;
 
     STYLES.set(href, buildStylesObject(path));
 

@@ -5,7 +5,7 @@ customElements.define('blog-list', List);
 customElements.define('blog-card', Card);
 customElements.define('pagination-nav', Pagination);
 
-class BlogList {
+export class BlogList extends HTMLElement {
     #page = 1;
     #perPage = 10;
 
@@ -13,15 +13,24 @@ class BlogList {
     #pagination;
 
     constructor() {
-        const container = document.querySelector('main');
+        super();
+    }
 
-        this.#list = document.createElement('blog-list');
-        this.#pagination = document.createElement('pagination-nav');
+    connectedCallback() {
+        if (!this.#list) {
+            this.#list = document.createElement('blog-list');
+            this.#pagination = document.createElement('pagination-nav');
+            this.append(this.#list, this.#pagination);
+        }
 
-        container.append(this.#list, this.#pagination);
+        this.render();
     }
 
     async render(page = this.#page) {
+        if (typeof page !== 'number') {
+            return;
+        }
+
         this.#page = page;
 
         const res = await getPosts({
@@ -34,7 +43,7 @@ class BlogList {
             const card = document.createElement('blog-card');
             card.setAttribute('slot', 'blog-card');
             this.#list.appendChild(card);
-            await card.render(post.title, post.body);
+            await card.render(post.title, post.body, post.id);
         });
 
         await Promise.all(cardPromises);
@@ -51,5 +60,4 @@ class BlogList {
     }
 }
 
-const blogListView = new BlogList();
-blogListView.render();
+customElements.define('blog-list-page', BlogList);

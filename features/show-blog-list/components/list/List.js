@@ -2,6 +2,8 @@ import { attachStyles } from '../../../../utils/styles.js';
 import { loadTemplate } from '../../../../utils/load.js';
 
 export class List extends HTMLElement {
+    #ready;
+
     constructor() {
         super();
 
@@ -9,14 +11,23 @@ export class List extends HTMLElement {
     }
 
     async connectedCallback() {
+        if (!this.#ready) {
+            this.#ready = this.#init();
+        }
+
+        await this.#ready;
+    }
+
+    async #init() {
         const template = await loadTemplate(
-            './features/show-blog-list/components/list/list.html',
+            new URL('./list.html', import.meta.url).href,
         );
         const content = template.content.cloneNode(true);
 
         await attachStyles(
             this.shadowRoot,
-            './styles/modules/blog.css',
+            new URL('../../../../styles/modules/blog.css', import.meta.url)
+                .href,
             content,
         );
 

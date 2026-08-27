@@ -4,15 +4,14 @@
     "description": "",
     "main": "index.js",
     "scripts": {
-        "start": "serve .",
+        "start": "node server.js",
         "format": "prettier --write ."
     },
     "keywords": [],
     "author": "",
     "license": "ISC",
-    "type": "commonjs",
+    "type": "module",
     "devDependencies": {
-        "prettier": "^3.9.6",
-        "serve": "^14.2.6"
+        "prettier": "^3.9.6"
     }
 }

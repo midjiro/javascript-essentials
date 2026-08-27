@@ -1,0 +1,11 @@
+<template id="article">
+    <article class="article">
+        <a class="article__back" href="/">Back to list</a>
+        <h1 class="article__title">
+            <slot name="article-title">Untitled</slot>
+        </h1>
+        <p class="article__body">
+            <slot name="article-body">No content</slot>
+        </p>
+    </article>
+</template>

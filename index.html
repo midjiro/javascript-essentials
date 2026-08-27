@@ -1,14 +1,20 @@
 <!doctype html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Template & slots API</title>
-        <link rel="stylesheet" href="styles/main.css" />
-    </head>
 
-    <body>
-        <main></main>
-        <script src="views/BlogList.js" type="module"></script>
-    </body>
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Template & slots API</title>
+    <link rel="stylesheet" href="/styles/main.css" />
+</head>
+
+<body>
+    <main></main>
+    <script type="module">
+        import { Router } from '/router/Router.js';
+        import { routerConfig } from '/router/config.js';
+        new Router(routerConfig);
+    </script>
+</body>
+
 </html>

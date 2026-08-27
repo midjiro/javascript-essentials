@@ -2,6 +2,8 @@ import { attachStyles } from '../../../../utils/styles.js';
 import { loadTemplate } from '../../../../utils/load.js';
 
 export class Pagination extends HTMLElement {
+    #ready;
+
     constructor() {
         super();
 
@@ -12,14 +14,25 @@ export class Pagination extends HTMLElement {
     }
 
     async connectedCallback() {
+        if (!this.#ready) {
+            this.#ready = this.#init();
+        }
+
+        await this.#ready;
+    }
+
+    async #init() {
         const template = await loadTemplate(
-            './features/show-blog-list/components/pagination/pagination.html',
+            new URL('./pagination.html', import.meta.url).href,
         );
         const content = template.content.cloneNode(true);
 
         await attachStyles(
             this.shadowRoot,
-            './styles/modules/pagination.css',
+            new URL(
+                '../../../../styles/modules/pagination.css',
+                import.meta.url,
+            ).href,
             content,
         );
     }
@@ -58,6 +71,8 @@ export class Pagination extends HTMLElement {
     }
 
     async render({ displayed, total, page, perPage, onPageChange }) {
+        await this.#ready;
+
         this.replaceChildren();
 
         this.#fillSlot('pagination-displayed', String(displayed));

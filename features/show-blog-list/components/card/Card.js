@@ -14,19 +14,23 @@ export class Card extends HTMLElement {
     }
 
     async connectedCallback() {
-        this.#ready = this.#init();
+        if (!this.#ready) {
+            this.#ready = this.#init();
+        }
+
         await this.#ready;
     }
 
     async #init() {
         const template = await loadTemplate(
-            './features/show-blog-list/components/card/card.html',
+            new URL('./card.html', import.meta.url).href,
         );
         const content = template.content.cloneNode(true);
 
         await attachStyles(
             this.shadowRoot,
-            './styles/modules/card.css',
+            new URL('../../../../styles/modules/card.css', import.meta.url)
+                .href,
             content,
         );
     }
@@ -39,8 +43,10 @@ export class Card extends HTMLElement {
         slot.assign(node);
     }
 
-    async render(title, body) {
+    async render(title, body, id) {
         await this.#ready;
+
+        this.shadowRoot.querySelector('.card__link').href = `/posts/${id}`;
 
         let truncatedBody = body.slice(0, 75);
 

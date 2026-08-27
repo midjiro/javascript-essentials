@@ -17,6 +17,9 @@ const parseHtml = (html) => {
         if (!html) throw Error('Nothing to parse');
         const parsed = new DOMParser().parseFromString(html, 'text/html');
         const fromFile = parsed.querySelector('template');
+        if (!fromFile) {
+            throw Error('No <template> found in loaded HTML');
+        }
         return fromFile;
     } catch (error) {
         console.error(error);
