@@ -1,4 +1,4 @@
-# Local Newsletter
+# JavaScript Essentials
 
 ![](./screenshots/desktop.png)
 
@@ -10,7 +10,7 @@
 
 ## Description
 
-Bare HTML, CSS and JS implementation to showcase how form validation can be handled without such instruments as React Hook Forms.
+Repo to experiement with latest js features 
 
 ## Installation
 
