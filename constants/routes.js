@@ -1,5 +1,6 @@
 /**
- * @typedef {import('../constants/mime.js').IRouteDef} IRouteDef
+ * @typedef {Object} IRouteDef
+ * @property {string} path
  */
 
 /** @type {IRouteDef[]} */

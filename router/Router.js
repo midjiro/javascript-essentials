@@ -1,9 +1,9 @@
 /**
- * @typedef {import('../constants/mime.js').IRouterConfig} IRouterConfig
- * @typedef {import('../constants/mime.js').IRoute} IRoute
+ * @typedef {import('../constants/config.js').IRouterConfig} IRouterConfig
+ * @typedef {import('../constants/config.js').IRoute} IRoute
  */
 
-import { matchPath } from './matchPath.js';
+import { matchPath } from '../utils/paths.js';
 
 export class Router {
     /** @type {IRoute[]} */

@@ -1,3 +1,12 @@
+/**
+ * @typedef {Object} IRoute
+ * @property {string} path
+ * @property {HTMLElement} view
+ *
+ * @typedef {Object} IRouterConfig
+ * @property {IRoute[]} routes
+ */
+
 import '../views/BlogList.js';
 import '../views/BlogDetails.js';
 import { routes } from './routes.js';

@@ -4,11 +4,11 @@ import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { MIME_TYPES } from './constants/mime.js';
-import { matchPath } from './router/matchPath.js';
-import { routes } from './router/routes.js';
+import { MIME_TYPES } from '../constants/mime.js';
+import { routes } from '../constants/routes.js';
+import { matchPath } from '../utils/paths.js';
 
-const root = path.dirname(fileURLToPath(import.meta.url));
+const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const port = Number(process.env.PORT) || 3000;
 
 /**
