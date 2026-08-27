@@ -2,10 +2,15 @@
     <a class="card__link">
         <article class="card">
             <p class="card__title">
-                <slot name="card-title">Untitled </slot>
+                <slot name="card-title">
+                    <span class="skeleton skeleton--title"></span>
+                </slot>
             </p>
             <p class="card__content">
-                <slot name="card-content">No content</slot>
+                <slot name="card-content">
+                    <span class="skeleton skeleton--full"></span>
+                    <span class="skeleton skeleton--short"></span>
+                </slot>
             </p>
         </article>
     </a>

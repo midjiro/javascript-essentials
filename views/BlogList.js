@@ -33,20 +33,28 @@ export class BlogList extends HTMLElement {
 
         this.#page = page;
 
+        this.#list.replaceChildren();
+
         const res = await getPosts({
             page: this.#page,
             perPage: this.#perPage,
         });
-        this.#list.replaceChildren();
 
-        const cardPromises = res.posts.map(async (post) => {
-            const card = document.createElement('blog-card');
-            card.setAttribute('slot', 'blog-card');
-            this.#list.appendChild(card);
-            await card.render(post.title, post.body, post.id);
-        });
+        if (res.posts.length === 0) {
+            const empty = document.createElement('p');
+            empty.slot = 'blog-card';
+            empty.textContent = 'No blog items found';
+            this.#list.append(empty);
+        } else {
+            const cardPromises = res.posts.map(async (post) => {
+                const card = document.createElement('blog-card');
+                card.setAttribute('slot', 'blog-card');
+                this.#list.appendChild(card);
+                await card.render(post.title, post.body, post.id);
+            });
 
-        await Promise.all(cardPromises);
+            await Promise.all(cardPromises);
+        }
 
         await this.#pagination.render({
             displayed: this.#page * this.#perPage,

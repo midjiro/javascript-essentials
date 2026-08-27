@@ -51,3 +51,5 @@ export class Article extends HTMLElement {
         this.#fillSlot('article-body', post.body);
     }
 }
+
+customElements.define('blog-article', Article);

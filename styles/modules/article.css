@@ -1,12 +1,14 @@
 @import url('../vars.css');
 @import url('../base.css');
+@import url('./skeleton.css');
 
 .article {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: 1rem;
-    max-inline-size: 42rem;
+    inline-size: max(288px, 75%);
+    margin-inline: auto;
 }
 
 .article__back {
@@ -22,7 +24,8 @@
 }
 
 .article__body {
+    inline-size: 100%;
     font-size: var(--sm);
     color: var(--secondary-foreground);
-    white-space: pre-wrap;
+    line-height: 1.6;
 }

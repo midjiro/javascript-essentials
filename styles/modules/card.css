@@ -1,5 +1,6 @@
 @import url('../vars.css');
 @import url('../base.css');
+@import url('./skeleton.css');
 
 article {
     display: flex;

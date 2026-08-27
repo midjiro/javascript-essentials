@@ -1,0 +1,46 @@
+@import url('../vars.css');
+
+@keyframes skeleton-blink {
+    0%,
+    100% {
+        background-color: #eee;
+    }
+    50% {
+        background-color: #ddd;
+    }
+}
+
+.skeleton {
+    display: block;
+    border-radius: 0.25rem;
+    min-block-size: var(--sm);
+    animation: skeleton-blink 1.2s ease-in-out infinite;
+}
+
+.skeleton--title {
+    inline-size: 70%;
+    min-block-size: var(--md);
+}
+
+.skeleton--full {
+    inline-size: 100%;
+}
+
+.skeleton--short {
+    inline-size: 40%;
+}
+
+.skeleton + .skeleton {
+    margin-block-start: 0.5rem;
+}
+
+.skeleton-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1rem;
+    border: 1px solid #f6f6f6;
+    border-radius: 0.5rem;
+    box-shadow: 0 0 30px 0 rgba(0, 0, 0, 0.05);
+}

@@ -1,8 +1,6 @@
 import { getPostById } from '../services/blogs.js';
 import { Article } from '../features/index.js';
 
-customElements.define('blog-article', Article);
-
 export class BlogDetails extends HTMLElement {
     #article;
 
@@ -21,6 +19,8 @@ export class BlogDetails extends HTMLElement {
         if (!id || !this.#article) {
             return;
         }
+
+        this.#article.replaceChildren();
 
         const post = await getPostById(id);
         await this.#article.render(post);

@@ -2,10 +2,16 @@
     <article class="article">
         <a class="article__back" href="/">Back to list</a>
         <h1 class="article__title">
-            <slot name="article-title">Untitled</slot>
+            <slot name="article-title">
+                <span class="skeleton skeleton--title"></span>
+            </slot>
         </h1>
         <p class="article__body">
-            <slot name="article-body">No content</slot>
+            <slot name="article-body">
+                <span class="skeleton skeleton--full"></span>
+                <span class="skeleton skeleton--full"></span>
+                <span class="skeleton skeleton--short"></span>
+            </slot>
         </p>
     </article>
 </template>
