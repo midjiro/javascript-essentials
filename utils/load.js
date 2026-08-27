@@ -1,3 +1,5 @@
+import { TEMPLATES } from '../constants/cache.js';
+
 const loadHtml = async (url) => {
     try {
         const html = await fetch(url);
@@ -21,8 +23,10 @@ const parseHtml = (html) => {
     }
 };
 
-export const loadTemplate = async (url) => {
-    const html = await loadHtml(url);
-    const template = parseHtml(html);
-    return template;
+export const loadTemplate = (url) => {
+    if (!TEMPLATES.has(url)) {
+        TEMPLATES.set(url, loadHtml(url).then(parseHtml));
+    }
+
+    return TEMPLATES.get(url);
 };

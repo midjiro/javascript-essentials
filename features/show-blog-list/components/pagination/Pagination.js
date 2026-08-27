@@ -17,7 +17,7 @@ export class Pagination extends HTMLElement {
         );
         const content = template.content.cloneNode(true);
 
-        attachStyles(
+        await attachStyles(
             this.shadowRoot,
             './styles/modules/pagination.css',
             content,

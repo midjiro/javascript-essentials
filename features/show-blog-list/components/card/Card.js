@@ -24,7 +24,11 @@ export class Card extends HTMLElement {
         );
         const content = template.content.cloneNode(true);
 
-        attachStyles(this.shadowRoot, './styles/modules/card.css', content);
+        await attachStyles(
+            this.shadowRoot,
+            './styles/modules/card.css',
+            content,
+        );
     }
 
     #fillSlot(slotName, content) {

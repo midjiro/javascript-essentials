@@ -14,7 +14,11 @@ export class List extends HTMLElement {
         );
         const content = template.content.cloneNode(true);
 
-        attachStyles(this.shadowRoot, './styles/modules/blog.css', content);
+        await attachStyles(
+            this.shadowRoot,
+            './styles/modules/blog.css',
+            content,
+        );
 
         this.list = this.shadowRoot.querySelector('.blog__list');
     }
