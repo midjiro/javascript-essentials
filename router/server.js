@@ -11,10 +11,6 @@ import { matchPath } from '../utils/paths.js';
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const port = Number(process.env.PORT) || 3000;
 
-/**
- * @param {http.ServerResponse} res
- * @param {string} filePath
- */
 const sendFile = (res, filePath) => {
     const type =
         MIME_TYPES[path.extname(filePath)] ?? 'application/octet-stream';
@@ -33,13 +29,11 @@ const sendFile = (res, filePath) => {
     stream.pipe(res);
 };
 
-/** @param {http.ServerResponse} res */
 const sendNotFound = (res) => {
     res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
     res.end('Not Found');
 };
 
-/** @param {string} filePath */
 const isFile = async (filePath) => {
     try {
         return (await stat(filePath)).isFile();
@@ -48,10 +42,6 @@ const isFile = async (filePath) => {
     }
 };
 
-/**
- * @param {string} filePath
- * @returns {Promise<string | null>}
- */
 const findFile = async (filePath) => {
     if (await isFile(filePath)) {
         return filePath;
@@ -66,10 +56,6 @@ const findFile = async (filePath) => {
     return (await isFile(htmlPath)) ? htmlPath : null;
 };
 
-/**
- * @param {string | undefined} requestUrl
- * @returns {{ pathname: string, filePath: string } | null}
- */
 const resolveRequestPath = (requestUrl) => {
     let pathname;
 
@@ -94,7 +80,6 @@ const resolveRequestPath = (requestUrl) => {
     return { pathname, filePath };
 };
 
-/** @param {string} pathname */
 const isSpaRoute = (pathname) =>
     routes.some((route) => matchPath(route.path, pathname));
 

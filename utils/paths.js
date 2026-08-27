@@ -1,8 +1,3 @@
-/**
- * @param {string} pattern
- * @param {string} pathname
- * @returns {Record<string, string> | null}
- */
 export const matchPath = (pattern, pathname) => {
     if (pattern === '/') {
         return pathname === '/' ? {} : null;
@@ -15,7 +10,6 @@ export const matchPath = (pattern, pathname) => {
         return null;
     }
 
-    /** @type {Record<string, string>} */
     const params = {};
 
     for (let i = 0; i < patternParts.length; i++) {

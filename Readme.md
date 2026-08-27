@@ -1,6 +1,4 @@
-# Local Newsletter
-
-![](./screenshots/desktop.png)
+# Templates & Slots API
 
 ## Technologies
 
@@ -10,7 +8,7 @@
 
 ## Description
 
-Bare HTML, CSS and JS implementation to showcase how form validation can be handled without such instruments as React Hook Forms.
+Blog list & details page done with bare html, js and css to showcase how template and slots API can be used to create reusable html components.
 
 ## Installation
 
